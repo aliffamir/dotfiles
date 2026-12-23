@@ -115,9 +115,19 @@ source $ZSH/oh-my-zsh.sh
 
 # Add nvm to zsh
 export NVM_DIR="$HOME/.nvm"
-  [ -s "$(brew --prefix nvm)/nvm.sh" ] && . "$(brew --prefix nvm)/nvm.sh"
-  [ -s "$(brew --prefix nvm)/etc/bash_completion.d/nvm" ] && . "$(brew --prefix nvm)/etc/bash_completion.d/nvm"
-  
+if [[ "$OSTYPE" == darwin* ]]; then
+    # macOS: Homebrew installation
+    if command -v brew >/dev/null 2>&1; then
+        NVM_BREW_PREFIX="$(brew --prefix nvm)"
+        [[ -s "$NVM_BREW_PREFIX/nvm.sh" ]] && source "$NVM_BREW_PREFIX/nvm.sh"
+        [[ -s "$NVM_BREW_PREFIX/etc/bash_completion.d/nvm" ]] && source "$NVM_BREW_PREFIX/etc/bash_completion.d/nvm"
+    fi
+else
+    # Linux / WSL2
+    [[ -s "$NVM_DIR/nvm.sh" ]] && source "$NVM_DIR/nvm.sh"
+    [[ -s "$NVM_DIR/bash_completion" ]] && source "$NVM_DIR/bash_completion"
+fi 
+
 # Add .NET to zsh
 export DOTNET_ROOT="$HOME/.dotnet"
 export PATH="$PATH:$DOTNET_ROOT:$DOTNET_ROOT/tools"
