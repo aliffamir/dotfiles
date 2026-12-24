@@ -30,6 +30,6 @@ return {
 		vim.api.nvim_set_hl(0, "NeoTreeWinSeparator", { bg = "none" }) -- optional
 
 		vim.keymap.set("n", "<C-m>", "<Cmd>Neotree toggle<CR>")
-		vim.keymap.set("n", "<C-n>", "<Cmd>Neotree filesystem reveal left<CR>")
+		vim.keymap.set("n", "<C-n>", "<Cmd>Neotree filesystem reveal right<CR>")
 	end,
 }
