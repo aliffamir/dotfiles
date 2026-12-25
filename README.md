@@ -35,7 +35,7 @@ $ stow .
 
 ## Neovim Keybindings
 
-**Leader key:** `Space`
+Press `Space` for `<leader>`. Keys are case-sensitive. These tables cover the custom mappings in this configuration and selected built-in and plugin shortcuts.
 
 ### Notation
 
@@ -87,6 +87,8 @@ $ stow .
 | `K` | V | Move selected lines up and reindent |
 | `<Tab>` | N | Indent current line |
 | `<S-Tab>` | N | Unindent current line |
+| `<Tab>` | V | Indent selected lines and keep them selected |
+| `<S-Tab>` | V | Unindent selected lines and keep them selected |
 | `<S-Tab>` | I | Decrease indentation |
 | `<leader>d` | N | Delete using the black hole register, followed by a motion |
 | `<leader>d` | V | Delete selection without overwriting registers |
@@ -109,7 +111,27 @@ $ stow .
 | Keybinding | Mode | Description |
 | --- | --- | --- |
 | `<C-m>` | N | Toggle file explorer |
-| `<C-n>` | N | Open filesystem explorer on the left and reveal current file |
+| `<C-n>` | N | Open filesystem explorer on the right and reveal current file |
+
+### Buffer switching — Snipe
+
+Press **`gb`** in Normal mode, then type the tag beside the buffer you want.
+For example, if `main.cpp` has the tag `a`, press `gba` to switch to it.
+`<leader>gb` toggles Git blame instead.
+
+Inside the menu, Snipe uses a comma as its own leader. Replace `a` with the displayed tag.
+
+| Key | Action |
+| --- | --- |
+| `a` | Switch to the buffer tagged `a` |
+| `,av` | Open that buffer in a vertical split |
+| `,ah` | Open it in a horizontal split |
+| `,ad` | Close that buffer |
+| `<CR>` | Switch to the buffer under the cursor |
+| `V` / `H` | Open the highlighted buffer in a vertical / horizontal split |
+| `D` | Close the highlighted buffer |
+| `J` / `K` | Next / previous page |
+| `<Esc>` | Dismiss the menu |
 
 ### Fuzzy Finder — Telescope
 
@@ -130,12 +152,17 @@ Available when a language server is attached to the current buffer.
 | `gD` | N | Go to declaration |
 | `<leader>vws` | N | Search workspace symbols |
 | `<leader>vd` | N | Show diagnostics in a floating window |
-| `[d` | N | Go to next diagnostic |
-| `]d` | N | Go to previous diagnostic |
 | `<leader>vca` | N | Show available code actions |
 | `<leader>vrr` | N | Find references |
 | `<leader>vrn` | N | Rename symbol |
 | `<C-h>` | I | Show signature help |
+
+### Diagnostics — Neovim defaults
+
+| Keybinding | Mode | Description |
+| --- | --- | --- |
+| `[d` / `]d` | N | Previous / next diagnostic |
+| `[D` / `]D` | N | First / last diagnostic |
 
 ### Formatting — none-ls
 
