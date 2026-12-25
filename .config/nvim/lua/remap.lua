@@ -45,3 +45,7 @@ vim.keymap.set("n", "<leader>gb", ":Gitsigns toggle_current_line_blame<CR>", {})
 vim.keymap.set("n", "<Tab>", ">>^", { noremap = true })
 vim.keymap.set("n", "<S-Tab>", "<<^", { noremap = true })
 vim.keymap.set("i", "<S-Tab>", "<C-d>", { noremap = true })
+
+-- Visual mode indent
+vim.keymap.set("x", "<Tab>", ">gv", { silent = true })
+vim.keymap.set("x", "<S-Tab>", "<gv", { silent = true })
